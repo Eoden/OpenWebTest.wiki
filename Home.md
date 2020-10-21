@@ -29,3 +29,20 @@ Un système d’authentification Basic, il est possible de s’authentifier avec
 Gestion de retours d’erreurs multiple (400 / 401 , avec message explicite en retour, voir PUT, ou message générique pour le reste)
 
 Mise en Place de Tests unitaires de la partie REST, utilisation de mock avec la librairie « fakeItEasy », qui simplifie grandement l’utilisation des mocks. La seule partie réellement interessante des TU, est pour la partie « PUT » du contact, car il y a une vraie règle de gestion sur l’ID, le reste est mock de bout en bout, met permet de voir le principe de base. Je me suis dit qu’il ne servait a rien de rajouter des TU mocké de partout, un exemple sur 2 point d’entrés suffit.
+
+Les choses possible a rajouter :
+
+
+Associer a tous les objets en BDD des dates de dernières mise a jour (timestamp) et lors de la sauvegarde, verifier que l’objet qu’on manipule est bien le meme que celui présent en base (si plusieurs utilisateurs modifient le meme objet par ex), et si ce n’est pas le cas remonter une exception.
+
+La nature de la base de donnée (UseInMemoryDatabase) ne permet pas de créer de dependences fortes (Foreign key), donc lors de la suppression d’un Contact par exemple, le delete on cascade ne fonctionne pas. Il peut donc y avoir des LinkContactSkill zombies dans la BDD. Mais au vu de la durée de vie de la BDD je pense qu’il n’est pas pertinent d’aller supprimer ces liens via une méthode. Je vous rassure, je sais parfaitement gérer les bases relationnelles.
+
+Utilisation du « PATCH » pout modifier seulement une partie de l’objet via l’API
+
+Rajouter plus de gestion types d’erreurs, et Utiliser un objet erreur spécifique afin de documenter plus précisément l’erreur en fonction d’une règle metier.
+
+Ajouter des tests unitaires sur toute les couches, et couvrir 100% des méthodes metier.
+
+Ajouter des tests d’intégration et des tests systèmes.
+
+Mettre en place un système de check sur les Claims pour authoriser ou non la modification sur tel ou tel objet en base.
